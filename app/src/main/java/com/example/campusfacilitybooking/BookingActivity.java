@@ -1,17 +1,19 @@
 package com.example.campusfacilitybooking;
 
-import android.os.Bundle;
 import android.content.Intent;
+import android.os.Bundle;
 import android.util.Log;
-import android.widget.*;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.RadioGroup;
+import android.widget.SeekBar;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.FieldValue;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class BookingActivity extends AppCompatActivity {
 
@@ -23,14 +25,14 @@ public class BookingActivity extends AppCompatActivity {
     TextView tvDurationValue;
     Button btnSubmitBooking, btnViewHistory;
 
-    FirebaseFirestore db;
+    FirestoreHelper firestoreHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_booking);
 
-        db = FirebaseFirestore.getInstance();
+        firestoreHelper = new FirestoreHelper();
 
         etBorrowerName = findViewById(R.id.etBorrowerName);
         etPurpose = findViewById(R.id.etPurpose);
@@ -55,76 +57,57 @@ public class BookingActivity extends AppCompatActivity {
                 android.R.layout.simple_spinner_item,
                 facilities
         );
-
-        adapter.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-        );
-
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spFacility.setAdapter(adapter);
 
-        sbDuration.setOnSeekBarChangeListener(
-                new SeekBar.OnSeekBarChangeListener() {
-                    @Override
-                    public void onProgressChanged(
-                            SeekBar seekBar, int progress, boolean fromUser) {
-                        int duration = Math.max(1, progress);
-                        tvDurationValue.setText(
-                                "Duration: " + duration + " hour(s)"
-                        );
-                    }
+        sbDuration.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                int duration = Math.max(1, progress);
+                tvDurationValue.setText("Duration: " + duration + " hour(s)");
+            }
 
-                    @Override
-                    public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {}
 
-                    @Override
-                    public void onStopTrackingTouch(SeekBar seekBar) {}
-                }
-        );
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {}
+        });
 
         btnSubmitBooking.setOnClickListener(v -> submitBooking());
 
         btnViewHistory.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    BookingActivity.this,
-                    HistoryActivity.class
-            );
+            Intent intent = new Intent(BookingActivity.this, HistoryActivity.class);
             startActivity(intent);
         });
     }
 
     private void submitBooking() {
-
         String name = etBorrowerName.getText().toString().trim();
         String purpose = etPurpose.getText().toString().trim();
 
         if (name.isEmpty() || purpose.isEmpty()) {
-            Toast.makeText(this, "Please fill in all fields",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (spFacility.getSelectedItemPosition() == 0) {
-            Toast.makeText(this, "Select a facility",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Select a facility", Toast.LENGTH_SHORT).show();
             return;
         }
 
         int selected = rgTimeSession.getCheckedRadioButtonId();
-
         if (selected == -1) {
-            Toast.makeText(this, "Select a time session",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Select a time session", Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (!cbTerms.isChecked()) {
-            Toast.makeText(this, "Please agree to the rules",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Please agree to the rules", Toast.LENGTH_SHORT).show();
             return;
         }
 
         String session;
-
         if (selected == R.id.rbMorning) {
             session = "Morning";
         } else if (selected == R.id.rbAfternoon) {
@@ -133,36 +116,50 @@ public class BookingActivity extends AppCompatActivity {
             session = "Evening";
         }
 
-        Map<String, Object> booking = new HashMap<>();
-        booking.put("borrowerName", name);
-        booking.put("purpose", purpose);
-        booking.put("facility", spFacility.getSelectedItem().toString());
-        booking.put("timeSession", session);
-        booking.put("durationHours",
-                Math.max(1, sbDuration.getProgress()));
-        booking.put("termsAccepted", true);
-        booking.put("status", "Pending");
-        booking.put("createdAt", FieldValue.serverTimestamp());
+        String facility = spFacility.getSelectedItem().toString();
+        int duration = Math.max(1, sbDuration.getProgress());
+
+        BookingItem newBooking = new BookingItem(
+                null,
+                name,
+                purpose,
+                facility,
+                session,
+                duration
+        );
 
         btnSubmitBooking.setEnabled(false);
+        btnSubmitBooking.setText("Submitting...");
 
-        db.collection("bookings")
-                .add(booking)
-                .addOnSuccessListener(document -> {
-                    Toast.makeText(this,
-                            "Booking submitted successfully!",
-                            Toast.LENGTH_LONG).show();
+        firestoreHelper.saveBooking(newBooking, new FirestoreHelper.SaveCallback() {
+            @Override
+            public void onSuccess(String documentId) {
+                Toast.makeText(BookingActivity.this,
+                        "Booking submitted successfully!",
+                        Toast.LENGTH_LONG).show();
+                resetForm();
+                btnSubmitBooking.setEnabled(true);
+                btnSubmitBooking.setText("Submit Booking");
+            }
 
-                    btnSubmitBooking.setEnabled(true);
-                })
-                .addOnFailureListener(e -> {
-                    Log.e("FIRESTORE", "Submit failed", e);
+            @Override
+            public void onFailure(Exception e) {
+                Log.e("FIRESTORE", "Submit failed", e);
+                Toast.makeText(BookingActivity.this,
+                        "Failed: " + e.getMessage(),
+                        Toast.LENGTH_LONG).show();
+                btnSubmitBooking.setEnabled(true);
+                btnSubmitBooking.setText("Submit Booking");
+            }
+        });
+    }
 
-                    Toast.makeText(this,
-                            "Failed: " + e.getMessage(),
-                            Toast.LENGTH_LONG).show();
-
-                    btnSubmitBooking.setEnabled(true);
-                });
+    private void resetForm() {
+        etBorrowerName.setText("");
+        etPurpose.setText("");
+        spFacility.setSelection(0);
+        rgTimeSession.clearCheck();
+        cbTerms.setChecked(false);
+        sbDuration.setProgress(1);
     }
 }
