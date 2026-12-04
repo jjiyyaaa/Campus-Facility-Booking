@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "326801208090",
+    "project_id": "facilitybooking-77146",
+    "storage_bucket": "facilitybooking-77146.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:326801208090:android:1843f3227c119d5bce32a3",
+        "android_client_info": {
+          "package_name": "com.example.facilitybooking"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3ijrHviuqukqgDwVeR5OZtTnEvPUDd9c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
