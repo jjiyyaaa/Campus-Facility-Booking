@@ -1,94 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Facility Booking"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
-    <EditText
-        android:id="@+id/etBorrowerName"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:hint="Borrower Name"
-        android:inputType="textPersonName" />
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <EditText
-        android:id="@+id/etPurpose"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:hint="Purpose"
-        android:inputType="textCapSentences|textMultiLine" />
-
-    <Spinner
-        android:id="@+id/spFacility"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="48dp" />
-
-    <RadioGroup
-        android:id="@+id/rgTimeSession"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <RadioButton
-            android:id="@+id/rbMorning"
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Morning" />
+            android:text="Facility Booking"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-        <RadioButton
-            android:id="@+id/rbAfternoon"
+        <EditText
+            android:id="@+id/etBorrowerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:hint="Borrower Name"
+            android:inputType="textPersonName" />
+
+        <EditText
+            android:id="@+id/etPurpose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:hint="Purpose"
+            android:inputType="textCapSentences|textMultiLine" />
+
+        <Spinner
+            android:id="@+id/spFacility"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <RadioGroup
+            android:id="@+id/rgTimeSession"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/rbMorning"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Morning (07:00 - 12:00)" />
+
+            <RadioButton
+                android:id="@+id/rbAfternoon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Afternoon (12:00 - 17:00)" />
+
+            <RadioButton
+                android:id="@+id/rbEvening"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Evening (17:00 - 21:00)" />
+
+            <RadioButton
+                android:id="@+id/rbHalfDay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Half Day (7 Hours)" />
+
+            <RadioButton
+                android:id="@+id/rbFullDay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Full Day (14 Hours)" />
+        </RadioGroup>
+
+        <Spinner
+            android:id="@+id/spStartTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <SeekBar
+            android:id="@+id/sbDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="55"
+            android:progress="3" />
+
+        <TextView
+            android:id="@+id/tvDurationValue"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Afternoon" />
+            android:text="Duration: 60 minute(s)" />
 
-        <RadioButton
-            android:id="@+id/rbEvening"
+        <TextView
+            android:id="@+id/tvEndTimeInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Evening" />
-    </RadioGroup>
+            android:text="End Time: 08:00 (Open until 21:00)" />
 
-    <CheckBox
-        android:id="@+id/cbTerms"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="I agree to the rules" />
+        <Button
+            android:id="@+id/btnSubmitBooking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Submit Booking" />
 
-    <SeekBar
-        android:id="@+id/sbDuration"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:max="8"
-        android:progress="1" />
+        <Button
+            android:id="@+id/btnViewHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="View Booking History"
+            android:layout_marginTop="12dp" />
 
-    <TextView
-        android:id="@+id/tvDurationValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Duration: 1 hour" />
-
-    <Button
-        android:id="@+id/btnSubmitBooking"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Submit Booking" />
-
-    <Button
-        android:id="@+id/btnViewHistory"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="View Booking History"
-        android:layout_marginTop="12dp" />
-
-</LinearLayout>
+    </LinearLayout>
+</ScrollView>
