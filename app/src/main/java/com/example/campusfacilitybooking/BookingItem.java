@@ -6,85 +6,51 @@ public class BookingItem {
     private String purpose;
     private String facility;
     private String timeSession;
-    private int durationHours;
-    private boolean termsAccepted;
+    private String startTime;
+    private String endTime;
+    private int durationMinutes;
     private String status;
 
     public BookingItem() {
     }
 
-    public BookingItem(String id, String borrowerName, String purpose, String facility, String timeSession, int durationHours) {
+    public BookingItem(String id, String borrowerName, String purpose, String facility,
+                       String timeSession, String startTime, String endTime, int durationMinutes) {
         this.id = id;
         this.borrowerName = borrowerName;
         this.purpose = purpose;
         this.facility = facility;
         this.timeSession = timeSession;
-        this.durationHours = durationHours;
-        this.termsAccepted = true;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.durationMinutes = durationMinutes;
         this.status = "Pending";
     }
 
-    public String getId() {
-        return id;
-    }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    public String getBorrowerName() { return borrowerName; }
+    public void setBorrowerName(String borrowerName) { this.borrowerName = borrowerName; }
 
-    public String getBorrowerName() {
-        return borrowerName;
-    }
+    public String getPurpose() { return purpose; }
+    public void setPurpose(String purpose) { this.purpose = purpose; }
 
-    public void setBorrowerName(String borrowerName) {
-        this.borrowerName = borrowerName;
-    }
+    public String getFacility() { return facility; }
+    public void setFacility(String facility) { this.facility = facility; }
 
-    public String getPurpose() {
-        return purpose;
-    }
+    public String getTimeSession() { return timeSession; }
+    public void setTimeSession(String timeSession) { this.timeSession = timeSession; }
 
-    public void setPurpose(String purpose) {
-        this.purpose = purpose;
-    }
+    public String getStartTime() { return startTime; }
+    public void setStartTime(String startTime) { this.startTime = startTime; }
 
-    public String getFacility() {
-        return facility;
-    }
+    public String getEndTime() { return endTime; }
+    public void setEndTime(String endTime) { this.endTime = endTime; }
 
-    public void setFacility(String facility) {
-        this.facility = facility;
-    }
+    public int getDurationMinutes() { return durationMinutes; }
+    public void setDurationMinutes(int durationMinutes) { this.durationMinutes = durationMinutes; }
 
-    public String getTimeSession() {
-        return timeSession;
-    }
-
-    public void setTimeSession(String timeSession) {
-        this.timeSession = timeSession;
-    }
-
-    public int getDurationHours() {
-        return durationHours;
-    }
-
-    public void setDurationHours(int durationHours) {
-        this.durationHours = durationHours;
-    }
-
-    public boolean isTermsAccepted() {
-        return termsAccepted;
-    }
-
-    public void setTermsAccepted(boolean termsAccepted) {
-        this.termsAccepted = termsAccepted;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 }

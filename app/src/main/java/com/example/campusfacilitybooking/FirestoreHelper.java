@@ -7,10 +7,13 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class FirestoreHelper {
     private static final String COLLECTION_BOOKINGS = "bookings";
+    private static final String COLLECTION_USERS = "users";
     private final FirebaseFirestore db;
 
     public interface SaveCallback {
@@ -28,21 +31,96 @@ public class FirestoreHelper {
         void onFailure(Exception e);
     }
 
+    public interface AuthCallback {
+        void onSuccess(String fullName);
+        void onFailure(Exception e);
+    }
+
     public FirestoreHelper() {
         this.db = FirebaseFirestore.getInstance();
     }
 
-    // 1. Simpan data booking baru
-    public void saveBooking(@NonNull BookingItem item, @NonNull SaveCallback callback) {
-        DocumentReference docRef = db.collection(COLLECTION_BOOKINGS).document();
-        item.setId(docRef.getId());
+    // 1. Register user in Firestore (document ID = lowercase username)
+    public void registerUser(@NonNull String fullName, @NonNull String username,
+                             @NonNull String password, @NonNull AuthCallback callback) {
+        String key = username.trim().toLowerCase();
+        DocumentReference userRef = db.collection(COLLECTION_USERS).document(key);
 
-        docRef.set(item)
-                .addOnSuccessListener(unused -> callback.onSuccess(docRef.getId()))
+        userRef.get().addOnSuccessListener(doc -> {
+            if (doc.exists()) {
+                callback.onFailure(new Exception("Username is already registered. Please log in."));
+                return;
+            }
+            Map<String, Object> userData = new HashMap<>();
+            userData.put("fullName", fullName.trim());
+            userData.put("username", key);
+            userData.put("password", password);
+
+            userRef.set(userData)
+                    .addOnSuccessListener(unused -> callback.onSuccess(fullName.trim()))
+                    .addOnFailureListener(callback::onFailure);
+        }).addOnFailureListener(callback::onFailure);
+    }
+
+    // 2. Login user via Firestore
+    public void loginUser(@NonNull String username, @NonNull String password,
+                          @NonNull AuthCallback callback) {
+        String key = username.trim().toLowerCase();
+        db.collection(COLLECTION_USERS).document(key).get()
+                .addOnSuccessListener(doc -> {
+                    if (!doc.exists()) {
+                        callback.onFailure(new Exception("Account not found. Please register first."));
+                        return;
+                    }
+                    String savedPass = doc.getString("password");
+                    if (savedPass == null || !savedPass.equals(password)) {
+                        callback.onFailure(new Exception("Incorrect password."));
+                        return;
+                    }
+                    String fullName = doc.getString("fullName");
+                    callback.onSuccess(fullName != null ? fullName : username);
+                })
                 .addOnFailureListener(callback::onFailure);
     }
 
-    // 2. Ambil semua data booking
+    // 3. Save new booking + check time slot conflict on the same facility
+    public void saveBooking(@NonNull BookingItem item, @NonNull SaveCallback callback) {
+        int newStart = toMinutes(item.getStartTime());
+        int newEnd = toMinutes(item.getEndTime());
+
+        db.collection(COLLECTION_BOOKINGS)
+                .whereEqualTo("facility", item.getFacility())
+                .get()
+                .addOnSuccessListener(snapshot -> {
+                    for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                        BookingItem existing = doc.toObject(BookingItem.class);
+                        if (existing != null
+                                && existing.getStartTime() != null
+                                && existing.getEndTime() != null
+                                && !"Cancelled".equalsIgnoreCase(existing.getStatus())) {
+                            int exStart = toMinutes(existing.getStartTime());
+                            int exEnd = toMinutes(existing.getEndTime());
+                            if (newStart < exEnd && newEnd > exStart) {
+                                callback.onFailure(new Exception(
+                                        "Time slot conflict! " + item.getFacility()
+                                                + " is already booked from " + existing.getStartTime()
+                                                + " to " + existing.getEndTime()
+                                ));
+                                return;
+                            }
+                        }
+                    }
+
+                    DocumentReference docRef = db.collection(COLLECTION_BOOKINGS).document();
+                    item.setId(docRef.getId());
+                    docRef.set(item)
+                            .addOnSuccessListener(unused -> callback.onSuccess(docRef.getId()))
+                            .addOnFailureListener(callback::onFailure);
+                })
+                .addOnFailureListener(callback::onFailure);
+    }
+
+    // 4. Load all booking records
     public void getBookings(@NonNull LoadCallback callback) {
         db.collection(COLLECTION_BOOKINGS)
                 .get()
@@ -62,12 +140,19 @@ public class FirestoreHelper {
                 .addOnFailureListener(callback::onFailure);
     }
 
-    // 3. Hapus data booking berdasarkan ID dokumen
+    // 5. Delete booking by document ID
     public void deleteBooking(@NonNull String bookingId, @NonNull DeleteCallback callback) {
         db.collection(COLLECTION_BOOKINGS)
                 .document(bookingId)
                 .delete()
                 .addOnSuccessListener(unused -> callback.onSuccess())
                 .addOnFailureListener(callback::onFailure);
+    }
+
+    // Helper to convert "HH:mm" to total minutes
+    private int toMinutes(String time) {
+        if (time == null || !time.contains(":")) return 0;
+        String[] parts = time.split(":");
+        return Integer.parseInt(parts[0]) * 60 + Integer.parseInt(parts[1]);
     }
 }

@@ -49,7 +49,9 @@ public class HistoryActivity extends AppCompatActivity {
                     history.append("Purpose: ").append(item.getPurpose()).append("\n");
                     history.append("Facility: ").append(item.getFacility()).append("\n");
                     history.append("Session: ").append(item.getTimeSession()).append("\n");
-                    history.append("Duration: ").append(item.getDurationHours()).append(" hour(s)\n");
+                    history.append("Time: ").append(item.getStartTime())
+                            .append(" - ").append(item.getEndTime()).append("\n");
+                    history.append("Duration: ").append(item.getDurationMinutes()).append(" minute(s)\n");
                     history.append("Status: ").append(status).append("\n\n----------------------\n\n");
                 }
 
