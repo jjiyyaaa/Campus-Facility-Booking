@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "749828199147",
+    "project_id": "final-exam-5a7e1",
+    "storage_bucket": "final-exam-5a7e1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:749828199147:android:d8234c68221e75aac164ae",
+        "android_client_info": {
+          "package_name": "com.example.campusfacilitybooking"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAaASw-lc5gS0mDYXKCudEinQ7W_zKcrCo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
