@@ -7,6 +7,8 @@ public class BookingItem {
     private String facility;
     private String timeSession;
     private int durationHours;
+    private boolean termsAccepted;
+    private String status;
 
     public BookingItem() {
     }
@@ -18,6 +20,8 @@ public class BookingItem {
         this.facility = facility;
         this.timeSession = timeSession;
         this.durationHours = durationHours;
+        this.termsAccepted = true;
+        this.status = "Pending";
     }
 
     public String getId() {
@@ -66,5 +70,21 @@ public class BookingItem {
 
     public void setDurationHours(int durationHours) {
         this.durationHours = durationHours;
+    }
+
+    public boolean isTermsAccepted() {
+        return termsAccepted;
+    }
+
+    public void setTermsAccepted(boolean termsAccepted) {
+        this.termsAccepted = termsAccepted;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
