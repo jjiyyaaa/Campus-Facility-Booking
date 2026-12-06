@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="cr20">
+        <item name="cornerSize">20dp</item>
+    </style>
+    <style name="cr12">
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="cr17">
+        <item name="cornerSize">17dp</item>
+    </style>
+    <style name="cr6">
+        <item name="cornerSize">6dp</item>
+    </style>
+    <style name="cr13">
+        <item name="cornerSize">13dp</item>
+    </style>
+    <style name="cr50">
+        <item name="cornerSize">50dp</item>
+    </style>
+    <style name="cr18">
+        <item name="cornerSize">18dp</item>
+    </style>
+    <style name="cr14">
+        <item name="cornerSize">14dp</item>
+    </style>
+    <style name="cr11">
+        <item name="cornerSize">11dp</item>
+    </style>
+    <style name="cr10">
+        <item name="cornerSize">10dp</item>
+    </style>
+    <style name="cr5">
+        <item name="cornerSize">5dp</item>
+    </style>
+    <style name="cr9">
+        <item name="cornerSize">9dp</item>
+    </style>
+</resources>

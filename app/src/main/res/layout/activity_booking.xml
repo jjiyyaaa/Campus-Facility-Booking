@@ -1,117 +1,747 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F4F8FF"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <!-- Sticky Top Navy Header Bar with White Gradient Overlay -->
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:background="#1E3369"
+        android:elevation="4dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Facility Booking"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+        <!-- White Gradient Layer -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignTop="@+id/headerContent"
+            android:layout_alignBottom="@+id/headerContent"
+            android:background="@drawable/bg_hero_fade_white" />
 
-        <EditText
-            android:id="@+id/etBorrowerName"
+        <!-- Header Content -->
+        <LinearLayout
+            android:id="@+id/headerContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:hint="Borrower Name"
-            android:inputType="textPersonName" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="40dp"
+            android:paddingBottom="24dp">
 
-        <EditText
-            android:id="@+id/etPurpose"
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.08"
+                    android:text="YOUR CAMPUS, YOUR SPACE"
+                    android:textColor="#CBD5E1"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvGreeting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:maxLines="2"
+                    android:text="Hello, Ghaziya Manna Putri Iwadani!"
+                    android:textColor="#FFFFFF"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnLogout"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:background="@drawable/bg_ic_logout"
+                android:contentDescription="Logout"
+                android:paddingStart="5dp"
+                android:src="@drawable/ic_logout_door"
+                app:tint="#FFFFFF" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- Scrollable Booking Form -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:hint="Purpose"
-            android:inputType="textCapSentences|textMultiLine" />
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-        <Spinner
-            android:id="@+id/spFacility"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp" />
-
-        <RadioGroup
-            android:id="@+id/rgTimeSession"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <RadioButton
-                android:id="@+id/rbMorning"
+            <!-- Borrower Name -->
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Morning (07:00 - 12:00)" />
+                android:text="Borrower Name"
+                android:textColor="#102B5C"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-            <RadioButton
-                android:id="@+id/rbAfternoon"
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="43dp"
+                android:layout_marginTop="6dp"
+                app:cardBackgroundColor="#EAF0FA"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#DFE7F3"
+                app:strokeWidth="1dp">
+
+                <EditText
+                    android:id="@+id/etBorrowerName"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:clickable="false"
+                    android:cursorVisible="false"
+                    android:drawableStart="@drawable/ic_lock_outline"
+                    android:drawablePadding="10dp"
+                    android:drawableTint="#64748B"
+                    android:enabled="false"
+                    android:focusable="false"
+                    android:paddingHorizontal="14dp"
+                    android:text="Ghaziya Manna Putri Iwadani"
+                    android:textColor="#6E7E98"
+                    android:textSize="13sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Purpose -->
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Afternoon (12:00 - 17:00)" />
+                android:layout_marginTop="16dp"
+                android:text="Purpose"
+                android:textColor="#102B5C"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-            <RadioButton
-                android:id="@+id/rbEvening"
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="43dp"
+                android:layout_marginTop="6dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#DFE7F3"
+                app:strokeWidth="1dp">
+
+                <EditText
+                    android:id="@+id/etPurpose"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:hint="e.g., Design society workshop"
+                    android:inputType="textCapSentences"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="#102B5C"
+                    android:textColorHint="#6E7E98"
+                    android:textSize="14sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Facility -->
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Evening (17:00 - 21:00)" />
+                android:layout_marginTop="16dp"
+                android:text="Facility"
+                android:textColor="#102B5C"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-            <RadioButton
-                android:id="@+id/rbHalfDay"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardFacility"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:rippleColor="#2664748B"
+                app:strokeColor="#DFE7F3"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp">
+
+                    <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:clickable="false"
+                        android:contentDescription="Facility building"
+                        android:focusable="false"
+                        android:src="@drawable/ic_facility_building"
+                        app:tint="#3B82F6" />
+
+                    <Spinner
+                        android:id="@+id/spFacility"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:clickable="false"
+                        android:dropDownVerticalOffset="6dp"
+                        android:focusable="false"
+                        android:paddingHorizontal="8dp"
+                        android:popupBackground="@drawable/bg_spinner_popup"
+                        android:spinnerMode="dropdown" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:clickable="false"
+                        android:contentDescription="Dropdown chevron"
+                        android:focusable="false"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="#6E7E98" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Booking Date -->
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Half Day (7 Hours)" />
+                android:layout_marginTop="16dp"
+                android:text="Booking Date"
+                android:textColor="#102B5C"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-            <RadioButton
-                android:id="@+id/rbFullDay"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBookingDate"
+                android:layout_width="match_parent"
+                android:layout_height="43dp"
+                android:layout_marginTop="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:rippleColor="#2664748B"
+                app:strokeColor="#DFE7F3"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginStart="2dp"
+                        android:clickable="false"
+                        android:contentDescription="Calendar icon"
+                        android:focusable="false"
+                        android:src="@drawable/outline_calendar_month_24"
+                        app:tint="#3B82F6" />
+
+                    <TextView
+                        android:id="@+id/tvBookingDate"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="17dp"
+                        android:text="06 Dec 2026"
+                        android:textColor="#102B5C"
+                        android:textSize="14sp" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:clickable="false"
+                        android:contentDescription="Dropdown chevron"
+                        android:focusable="false"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="#64748B" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Choose your session -->
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Full Day (14 Hours)" />
-        </RadioGroup>
+                android:layout_marginTop="16dp"
+                android:text="Choose your session"
+                android:textColor="#102B5C"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-        <Spinner
-            android:id="@+id/spStartTime"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp" />
+            <RadioGroup
+                android:id="@+id/rgTimeSession"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical">
 
-        <SeekBar
-            android:id="@+id/sbDuration"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:max="55"
-            android:progress="3" />
+                <!-- Baris 1: Morning, Afternoon, Evening -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal"
+                    android:padding="2dp"
+                    android:weightSum="3">
 
-        <TextView
-            android:id="@+id/tvDurationValue"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Duration: 60 minute(s)" />
+                    <RadioButton
+                        android:id="@+id/rbMorning"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_session_card_selected"
+                        android:buttonTint="@drawable/tint_session_radio_default"
+                        android:checked="true"
+                        android:clickable="true"
+                        android:drawablePadding="6dp"
+                        android:focusable="true"
+                        android:gravity="start|center_vertical"
+                        android:minHeight="54dp"
+                        android:paddingStart="6dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="10dp"
+                        android:text="Morning\n07:00–12:00"
+                        android:textColor="#1E293B"
+                        android:textSize="10sp"
+                        app:buttonTint="@drawable/tint_session_radio_default" />
 
-        <TextView
-            android:id="@+id/tvEndTimeInfo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="End Time: 08:00 (Open until 21:00)" />
+                    <RadioButton
+                        android:id="@+id/rbAfternoon"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_session_card_unselected"
+                        android:buttonTint="@drawable/tint_session_radio_default"
+                        android:clickable="true"
+                        android:drawablePadding="6dp"
+                        android:focusable="true"
+                        android:gravity="start|center_vertical"
+                        android:minHeight="54dp"
+                        android:paddingStart="6dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="10dp"
+                        android:text="Afternoon\n12:00–17:00"
+                        android:textColor="#1E293B"
+                        android:textSize="10sp"
+                        app:buttonTint="@drawable/tint_session_radio_default" />
 
-        <Button
-            android:id="@+id/btnSubmitBooking"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Submit Booking" />
+                    <RadioButton
+                        android:id="@+id/rbEvening"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_session_card_unselected"
+                        android:buttonTint="@drawable/tint_session_radio_default"
+                        android:clickable="true"
+                        android:drawablePadding="6dp"
+                        android:focusable="true"
+                        android:gravity="start|center_vertical"
+                        android:minHeight="54dp"
+                        android:paddingStart="6dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="10dp"
+                        android:text="Evening\n17:00–21:00"
+                        android:textColor="#1E293B"
+                        android:textSize="10sp"
+                        app:buttonTint="@drawable/tint_session_radio_default" />
+                </LinearLayout>
 
-        <Button
-            android:id="@+id/btnViewHistory"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="View Booking History"
-            android:layout_marginTop="12dp" />
+                <!-- Baris 2: Half Day & Full Day -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="horizontal"
+                    android:padding="2dp"
+                    android:weightSum="2">
 
-    </LinearLayout>
-</ScrollView>
+                    <RadioButton
+                        android:id="@+id/rbHalfDay"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_session_card_unselected"
+                        android:buttonTint="@drawable/tint_session_radio_default"
+                        android:clickable="true"
+                        android:drawablePadding="6dp"
+                        android:focusable="true"
+                        android:gravity="start|center_vertical"
+                        android:minHeight="54dp"
+                        android:paddingStart="6dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="10dp"
+                        android:text="Half Day\n07:00–14:00 · 420 min"
+                        android:textColor="#1E293B"
+                        android:textSize="10sp"
+                        app:buttonTint="@drawable/tint_session_radio_default" />
+
+                    <RadioButton
+                        android:id="@+id/rbFullDay"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_session_card_unselected"
+                        android:buttonTint="@drawable/tint_session_radio_default"
+                        android:clickable="true"
+                        android:drawablePadding="6dp"
+                        android:focusable="true"
+                        android:gravity="start|center_vertical"
+                        android:minHeight="54dp"
+                        android:paddingStart="6dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="10dp"
+                        android:text="Full Day\n07:00–21:00 · 840 min"
+                        android:textColor="#1E293B"
+                        android:textSize="10sp"
+                        app:buttonTint="@drawable/tint_session_radio_default" />
+                </LinearLayout>
+            </RadioGroup>
+
+            <!-- Start Time -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:text="Start Time"
+                    android:textColor="#102B5C"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:text="15-minute intervals"
+                    android:textColor="#64748B"
+                    android:textSize="10sp" />
+            </RelativeLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardStartTime"
+                android:layout_width="match_parent"
+                android:layout_height="43dp"
+                android:layout_marginTop="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:rippleColor="#2664748B"
+                app:strokeColor="#DFE7F3"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="5dp"
+                        android:clickable="false"
+                        android:contentDescription="Clock"
+                        android:focusable="false"
+                        android:src="@drawable/ic_clock_session"
+                        app:tint="#3978F6" />
+
+                    <Spinner
+                        android:id="@+id/spStartTime"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:clickable="false"
+                        android:dropDownVerticalOffset="6dp"
+                        android:focusable="false"
+                        android:paddingHorizontal="8dp"
+                        android:popupBackground="@drawable/bg_spinner_popup"
+                        android:spinnerMode="dropdown" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:clickable="false"
+                        android:contentDescription="Dropdown chevron"
+                        android:focusable="false"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="#64748B" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Duration Section -->
+            <LinearLayout
+                android:id="@+id/layoutDurationSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Duration"
+                        android:textColor="#102B5C"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDurationValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:text="90 min"
+                        android:textColor="#3B82F6"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnMinusDuration"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="6dp"
+                        android:backgroundTint="#EFF6FF"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:padding="0dp"
+                        android:text="-"
+                        android:textColor="#3B82F6"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="8dp" />
+
+                    <Button
+                        android:id="@+id/btnPlusDuration"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:backgroundTint="#EFF6FF"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:padding="0dp"
+                        android:text="+"
+                        android:textColor="#3B82F6"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="8dp" />
+                </LinearLayout>
+
+                <SeekBar
+                    android:id="@+id/sbDuration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:max="55"
+                    android:progress="5"
+                    android:progressTint="#3B82F6"
+                    android:thumbTint="#3B82F6" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:text="15 min"
+                        android:textColor="#64748B"
+                        android:textSize="9sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:text="840 min · steps of 15"
+                        android:textColor="#64748B"
+                        android:textSize="9sp" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <!-- Summary Card (Soft Blue Tint) -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="#E5EEFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:contentDescription="Clock"
+                        android:src="@drawable/ic_clock_session"
+                        app:tint="#3B82F6" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Automatically calculated End Time"
+                            android:textColor="#64748B"
+                            android:textSize="9sp" />
+
+                        <TextView
+                            android:id="@+id/tvEndTimePreview"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="10:30"
+                            android:textColor="#1E293B"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvSelectedSessionBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_session_card_unselected"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="6dp"
+                        android:text="Morning"
+                        android:textColor="#3B82F6"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Info Note -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:drawableStart="@drawable/ic_info_outline"
+                android:drawablePadding="8dp"
+                android:drawableTint="#A16B14"
+                android:gravity="center_vertical"
+                android:paddingStart="6dp"
+                android:text="Booking is only allowed until 21:00"
+                android:textColor="#886021"
+                android:textSize="10sp" />
+
+            <CheckBox
+                android:id="@+id/cbTerms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:checked="true"
+                android:text="I agree to follow campus facility rules"
+                android:textColor="#6E7E98"
+                android:textSize="10sp"
+                app:buttonTint="@drawable/bg_checkbox_stay_tint" />
+
+            <!-- Submit Booking Button -->
+            <Button
+                android:id="@+id/btnSubmitBooking"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="20dp"
+                android:backgroundTint="#3978F6"
+                android:text="Submit Booking  →"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:cornerRadius="13dp" />
+
+            <!-- View History Action -->
+            <TextView
+                android:id="@+id/btnViewHistory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="8dp"
+                android:text="View History"
+                android:textColor="#3978F6"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -3,9 +3,13 @@ package com.example.campusfacilitybooking;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.InputType;
 import android.text.TextUtils;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,8 +20,12 @@ public class RegisterActivity extends AppCompatActivity {
     private static final String PASSWORD_PATTERN = "^(?=.*[A-Za-z])(?=.*\\d).{8,}$";
 
     private EditText etFullName, etRegUsername, etRegPassword;
-    private Button btnSubmitRegister, btnBackToLogin;
+    private ImageView ivToggleRegPassword;
+    private Button btnSubmitRegister;
+    private View btnBackToLogin;
+    private TextView btnGoToLogin;
     private FirestoreHelper firestoreHelper;
+    private boolean isPasswordVisible = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,14 +37,41 @@ public class RegisterActivity extends AppCompatActivity {
         etFullName = findViewById(R.id.etFullName);
         etRegUsername = findViewById(R.id.etRegUsername);
         etRegPassword = findViewById(R.id.etRegPassword);
+        ivToggleRegPassword = findViewById(R.id.ivToggleRegPassword);
         btnSubmitRegister = findViewById(R.id.btnSubmitRegister);
         btnBackToLogin = findViewById(R.id.btnBackToLogin);
+        btnGoToLogin = findViewById(R.id.btnGoToLogin);
+
+        applyPasswordVisibility(etRegPassword, ivToggleRegPassword, isPasswordVisible);
+
+        if (ivToggleRegPassword != null) {
+            ivToggleRegPassword.setOnClickListener(v -> {
+                isPasswordVisible = !isPasswordVisible;
+                applyPasswordVisibility(etRegPassword, ivToggleRegPassword, isPasswordVisible);
+            });
+        }
 
         btnSubmitRegister.setOnClickListener(v -> submitRegister());
 
+        View.OnClickListener backToLogin = v -> finish();
         if (btnBackToLogin != null) {
-            btnBackToLogin.setOnClickListener(v -> finish());
+            btnBackToLogin.setOnClickListener(backToLogin);
         }
+        if (btnGoToLogin != null) {
+            btnGoToLogin.setOnClickListener(backToLogin);
+        }
+    }
+
+    private void applyPasswordVisibility(EditText editText, ImageView toggleIcon, boolean visible) {
+        if (editText == null) return;
+        if (visible) {
+            editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+            if (toggleIcon != null) toggleIcon.setImageResource(R.drawable.ic_eye_off);
+        } else {
+            editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            if (toggleIcon != null) toggleIcon.setImageResource(R.drawable.ic_eye_open);
+        }
+        editText.setSelection(editText.getText().length());
     }
 
     private void submitRegister() {
@@ -56,8 +91,8 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         if (!password.matches(PASSWORD_PATTERN)) {
-            etRegPassword.setError("At least 6 chars including at least 1 letter and 1 number.");
-            Toast.makeText(this, "Password must be at least 6 chars and include letters and numbers.", Toast.LENGTH_LONG).show();
+            etRegPassword.setError("At least 8 chars including at least 1 letter and 1 number.");
+            Toast.makeText(this, "Password must be at least 8 chars and include letters and numbers.", Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -74,7 +109,7 @@ public class RegisterActivity extends AppCompatActivity {
                         .apply();
 
                 btnSubmitRegister.setEnabled(true);
-                btnSubmitRegister.setText("Register");
+                btnSubmitRegister.setText("Create Account  →");
                 Toast.makeText(RegisterActivity.this,
                         "Registration successful! Welcome, " + registeredName,
                         Toast.LENGTH_SHORT).show();
@@ -88,7 +123,7 @@ public class RegisterActivity extends AppCompatActivity {
             @Override
             public void onFailure(Exception e) {
                 btnSubmitRegister.setEnabled(true);
-                btnSubmitRegister.setText("Register");
+                btnSubmitRegister.setText("Create Account  →");
                 Toast.makeText(RegisterActivity.this, e.getMessage(), Toast.LENGTH_LONG).show();
             }
         });

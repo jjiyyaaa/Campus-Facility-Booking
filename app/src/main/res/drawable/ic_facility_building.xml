@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Outer rounded building frame -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M7,3h10c1.66,0 3,1.34 3,3v12c0,1.66 -1.34,3 -3,3H7c-1.66,0 -3,-1.34 -3,-3V6c0,-1.66 1.34,-3 3,-3zM7,5c-0.55,0 -1,0.45 -1,1v12c0,0.55 0.45,1 1,1h3v-4c0,-0.55 0.45,-1 1,-1h2c0.55,0 1,0.45 1,1v4h3c0.55,0 1,-0.45 1,-1V6c0,-0.55 -0.45,-1 -1,-1H7zM12,16v3h1v-3h-1z" />
+    <!-- Top-left window -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M8,7.5h2.5v2H8z" />
+    <!-- Top-right window -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M13.5,7.5H16v2h-2.5z" />
+    <!-- Bottom-left window -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M8,11h2.5v2H8z" />
+    <!-- Bottom-right window -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M13.5,11H16v2h-2.5z" />
+</vector>
