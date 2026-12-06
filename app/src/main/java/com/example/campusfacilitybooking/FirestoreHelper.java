@@ -26,6 +26,11 @@ public class FirestoreHelper {
         void onFailure(Exception e);
     }
 
+    public interface UpdateCallback {
+        void onSuccess();
+        void onFailure(Exception e);
+    }
+
     public interface DeleteCallback {
         void onSuccess();
         void onFailure(Exception e);
@@ -40,7 +45,6 @@ public class FirestoreHelper {
         this.db = FirebaseFirestore.getInstance();
     }
 
-    // 1. Register user in Firestore (document ID = lowercase username)
     public void registerUser(@NonNull String fullName, @NonNull String username,
                              @NonNull String password, @NonNull AuthCallback callback) {
         String key = username.trim().toLowerCase();
@@ -62,7 +66,6 @@ public class FirestoreHelper {
         }).addOnFailureListener(callback::onFailure);
     }
 
-    // 2. Login user via Firestore
     public void loginUser(@NonNull String username, @NonNull String password,
                           @NonNull AuthCallback callback) {
         String key = username.trim().toLowerCase();
@@ -83,10 +86,10 @@ public class FirestoreHelper {
                 .addOnFailureListener(callback::onFailure);
     }
 
-    // 3. Save new booking + check time slot conflict on the same facility
     public void saveBooking(@NonNull BookingItem item, @NonNull SaveCallback callback) {
         int newStart = toMinutes(item.getStartTime());
         int newEnd = toMinutes(item.getEndTime());
+        String targetDate = item.getBookingDate() != null ? item.getBookingDate() : "";
 
         db.collection(COLLECTION_BOOKINGS)
                 .whereEqualTo("facility", item.getFacility())
@@ -98,15 +101,19 @@ public class FirestoreHelper {
                                 && existing.getStartTime() != null
                                 && existing.getEndTime() != null
                                 && !"Cancelled".equalsIgnoreCase(existing.getStatus())) {
-                            int exStart = toMinutes(existing.getStartTime());
-                            int exEnd = toMinutes(existing.getEndTime());
-                            if (newStart < exEnd && newEnd > exStart) {
-                                callback.onFailure(new Exception(
-                                        "Time slot conflict! " + item.getFacility()
-                                                + " is already booked from " + existing.getStartTime()
-                                                + " to " + existing.getEndTime()
-                                ));
-                                return;
+                            String exDate = existing.getBookingDate() != null ? existing.getBookingDate() : "";
+                            boolean sameDate = targetDate.isEmpty() || exDate.isEmpty() || targetDate.equals(exDate);
+                            if (sameDate) {
+                                int exStart = toMinutes(existing.getStartTime());
+                                int exEnd = toMinutes(existing.getEndTime());
+                                if (newStart < exEnd && newEnd > exStart) {
+                                    callback.onFailure(new Exception(
+                                            "Time slot conflict! " + item.getFacility()
+                                                    + " is already booked from " + existing.getStartTime()
+                                                    + " to " + existing.getEndTime()
+                                    ));
+                                    return;
+                                }
                             }
                         }
                     }
@@ -120,7 +127,6 @@ public class FirestoreHelper {
                 .addOnFailureListener(callback::onFailure);
     }
 
-    // 4. Load all booking records
     public void getBookings(@NonNull LoadCallback callback) {
         db.collection(COLLECTION_BOOKINGS)
                 .get()
@@ -140,7 +146,15 @@ public class FirestoreHelper {
                 .addOnFailureListener(callback::onFailure);
     }
 
-    // 5. Delete booking by document ID
+    public void updateBookingStatus(@NonNull String bookingId, @NonNull String newStatus,
+                                    @NonNull UpdateCallback callback) {
+        db.collection(COLLECTION_BOOKINGS)
+                .document(bookingId)
+                .update("status", newStatus)
+                .addOnSuccessListener(unused -> callback.onSuccess())
+                .addOnFailureListener(callback::onFailure);
+    }
+
     public void deleteBooking(@NonNull String bookingId, @NonNull DeleteCallback callback) {
         db.collection(COLLECTION_BOOKINGS)
                 .document(bookingId)
@@ -149,7 +163,6 @@ public class FirestoreHelper {
                 .addOnFailureListener(callback::onFailure);
     }
 
-    // Helper to convert "HH:mm" to total minutes
     private int toMinutes(String time) {
         if (time == null || !time.contains(":")) return 0;
         String[] parts = time.split(":");

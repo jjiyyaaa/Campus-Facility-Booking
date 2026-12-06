@@ -5,6 +5,7 @@ public class BookingItem {
     private String borrowerName;
     private String purpose;
     private String facility;
+    private String bookingDate;
     private String timeSession;
     private String startTime;
     private String endTime;
@@ -15,11 +16,13 @@ public class BookingItem {
     }
 
     public BookingItem(String id, String borrowerName, String purpose, String facility,
-                       String timeSession, String startTime, String endTime, int durationMinutes) {
+                       String bookingDate, String timeSession, String startTime, String endTime,
+                       int durationMinutes) {
         this.id = id;
         this.borrowerName = borrowerName;
         this.purpose = purpose;
         this.facility = facility;
+        this.bookingDate = bookingDate;
         this.timeSession = timeSession;
         this.startTime = startTime;
         this.endTime = endTime;
@@ -38,6 +41,9 @@ public class BookingItem {
 
     public String getFacility() { return facility; }
     public void setFacility(String facility) { this.facility = facility; }
+
+    public String getBookingDate() { return bookingDate; }
+    public void setBookingDate(String bookingDate) { this.bookingDate = bookingDate; }
 
     public String getTimeSession() { return timeSession; }
     public void setTimeSession(String timeSession) { this.timeSession = timeSession; }
