@@ -150,21 +150,34 @@ public class MainActivity extends AppCompatActivity {
         btnLogin.setEnabled(false);
         btnLogin.setText("Logging in...");
 
-        firestoreHelper.loginUser(username, password, new FirestoreHelper.AuthCallback() {
+        firestoreHelper.loginAdmin(username, password, new FirestoreHelper.AuthCallback() {
             @Override
-            public void onSuccess(String fullName) {
-                boolean stay = cbStayLoggedIn != null && cbStayLoggedIn.isChecked();
-                saveSession(fullName, username, stay);
+            public void onSuccess(String adminFullName) {
                 btnLogin.setEnabled(true);
                 btnLogin.setText("Log In  →");
-                goToBooking(fullName, username);
+                goToAdmin(adminFullName);
             }
 
             @Override
-            public void onFailure(Exception e) {
-                btnLogin.setEnabled(true);
-                btnLogin.setText("Log In  →");
-                showNotice(e.getMessage());
+            public void onFailure(Exception adminErr) {
+                firestoreHelper.loginUser(username, password, new FirestoreHelper.AuthCallback() {
+                    @Override
+                    public void onSuccess(String fullName) {
+                        boolean stay = cbStayLoggedIn != null && cbStayLoggedIn.isChecked();
+                        saveSession(fullName, username, stay);
+                        btnLogin.setEnabled(true);
+                        btnLogin.setText("Log In  →");
+                        goToBooking(fullName, username);
+                    }
+
+                    @Override
+                    public void onFailure(Exception userErr) {
+                        btnLogin.setEnabled(true);
+                        btnLogin.setText("Log In  →");
+                        String msg = userErr.getMessage() != null ? userErr.getMessage() : "Login failed.";
+                        showNotice(msg);
+                    }
+                });
             }
         });
     }
@@ -191,6 +204,12 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = new Intent(MainActivity.this, BookingActivity.class);
         intent.putExtra(KEY_FULL_NAME, fullName);
         intent.putExtra(KEY_USERNAME, username);
+        startActivity(intent);
+    }
+
+    private void goToAdmin(String adminFullName) {
+        Intent intent = new Intent(MainActivity.this, AdminBookingActivity.class);
+        intent.putExtra(AdminBookingActivity.EXTRA_ADMIN_NAME, adminFullName);
         startActivity(intent);
     }
 }

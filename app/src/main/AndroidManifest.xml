@@ -29,9 +29,12 @@
             android:name=".BookingResult"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".HistoryActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".AdminBookingActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

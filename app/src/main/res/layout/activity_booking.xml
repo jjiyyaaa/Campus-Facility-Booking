@@ -417,7 +417,7 @@
                         android:paddingTop="10dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="10dp"
-                        android:text="Half Day\n07:00–14:00 · 420 min"
+                        android:text="Half Day\n7 hours · 420 min"
                         android:textColor="#1E293B"
                         android:textSize="10sp"
                         app:buttonTint="@drawable/tint_session_radio_default" />
@@ -439,7 +439,7 @@
                         android:paddingTop="10dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="10dp"
-                        android:text="Full Day\n07:00–21:00 · 840 min"
+                        android:text="Full Day\n14 hours · 840 min"
                         android:textColor="#1E293B"
                         android:textSize="10sp"
                         app:buttonTint="@drawable/tint_session_radio_default" />

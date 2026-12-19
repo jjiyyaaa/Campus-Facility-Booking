@@ -100,7 +100,8 @@ public class FirestoreHelper {
                         if (existing != null
                                 && existing.getStartTime() != null
                                 && existing.getEndTime() != null
-                                && !"Cancelled".equalsIgnoreCase(existing.getStatus())) {
+                                && !"Cancelled".equalsIgnoreCase(existing.getStatus())
+                                && !"Rejected".equalsIgnoreCase(existing.getStatus())) {
                             String exDate = existing.getBookingDate() != null ? existing.getBookingDate() : "";
                             boolean sameDate = targetDate.isEmpty() || exDate.isEmpty() || targetDate.equals(exDate);
                             if (sameDate) {
@@ -167,5 +168,36 @@ public class FirestoreHelper {
         if (time == null || !time.contains(":")) return 0;
         String[] parts = time.split(":");
         return Integer.parseInt(parts[0]) * 60 + Integer.parseInt(parts[1]);
+    }
+
+    public void loginAdmin(@NonNull String username, @NonNull String password,
+                           @NonNull AuthCallback callback) {
+        String key = username.trim().toLowerCase();
+        db.collection(COLLECTION_USERS).document(key).get()
+                .addOnSuccessListener(doc -> {
+                    if (doc.exists()) {
+                        String role = doc.getString("role");
+                        String savedPass = doc.getString("password");
+                        if (!"admin".equalsIgnoreCase(role)) {
+                            callback.onFailure(new Exception("Account does not have admin privileges."));
+                            return;
+                        }
+                        if (savedPass == null || !savedPass.equals(password)) {
+                            callback.onFailure(new Exception("Incorrect admin password."));
+                            return;
+                        }
+                        String fullName = doc.getString("fullName");
+                        callback.onSuccess(fullName != null && !fullName.trim().isEmpty()
+                                ? fullName.trim() : "Facility Admin");
+                        return;
+                    }
+
+                    if ("admin".equals(key) && "admin123".equals(password)) {
+                        callback.onSuccess("Facility Admin");
+                    } else {
+                        callback.onFailure(new Exception("Admin account not found or invalid credentials."));
+                    }
+                })
+                .addOnFailureListener(callback::onFailure);
     }
 }

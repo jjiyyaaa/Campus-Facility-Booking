@@ -221,11 +221,18 @@ public class BookingActivity extends AppCompatActivity {
 
     private void setupFacilities() {
         String[] facilities = {
-                "Main Auditorium",
-                "Computer Lab A",
-                "Design Studio B",
-                "Student Lounge",
-                "Conference Room 101"
+                "LABA215",
+                "A424",
+                "B104",
+                "B208",
+                "B311",
+                "B409",
+                "C202",
+                "Theater 3",
+                "Fablab",
+                "Charles Himawan Auditorium",
+                "D101",
+                "GINZA 101"
         };
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
@@ -285,7 +292,7 @@ public class BookingActivity extends AppCompatActivity {
             endSlotMin = 20 * 60 + 45;
         } else if ("Half Day".equals(session)) {
             startMin = 7 * 60;
-            endSlotMin = 13 * 60 + 45;
+            endSlotMin = 14 * 60;
         } else {
             startMin = 7 * 60;
             endSlotMin = 7 * 60;
@@ -305,28 +312,23 @@ public class BookingActivity extends AppCompatActivity {
 
     private void recalculateMaxDurationForSelectedStart() {
         if ("Half Day".equals(selectedSession)) {
-            int halfDayEndMin = 14 * 60;
-            int startMins = parseTimeToMinutes(getSelectedStartTime());
-            int maxUntilTwoPm = Math.max(MIN_DURATION, halfDayEndMin - startMins);
-            int snappedMax = ((maxUntilTwoPm - MIN_DURATION) / STEP_DURATION) * STEP_DURATION + MIN_DURATION;
-            currentMaxDuration = Math.min(HALF_DAY_DURATION, Math.max(MIN_DURATION, snappedMax));
-
+            currentMaxDuration = HALF_DAY_DURATION;
+            selectedDuration = HALF_DAY_DURATION;
             if (sbDuration != null) {
-                sbDuration.setMax(Math.max(0, (currentMaxDuration - MIN_DURATION) / STEP_DURATION));
+                int maxSteps = (HALF_DAY_DURATION - MIN_DURATION) / STEP_DURATION;
+                sbDuration.setMax(maxSteps);
+                sbDuration.setProgress(maxSteps);
             }
-            if (selectedDuration > currentMaxDuration) {
-                setDurationValue(currentMaxDuration);
-            } else {
-                setDurationValue(selectedDuration);
-            }
+            updateDurationLabel();
             return;
         }
         if ("Full Day".equals(selectedSession)) {
             currentMaxDuration = FULL_DAY_DURATION;
             selectedDuration = FULL_DAY_DURATION;
             if (sbDuration != null) {
-                sbDuration.setMax((currentMaxDuration - MIN_DURATION) / STEP_DURATION);
-                sbDuration.setProgress((selectedDuration - MIN_DURATION) / STEP_DURATION);
+                int maxSteps = (FULL_DAY_DURATION - MIN_DURATION) / STEP_DURATION;
+                sbDuration.setMax(maxSteps);
+                sbDuration.setProgress(maxSteps);
             }
             updateDurationLabel();
             return;
@@ -385,9 +387,9 @@ public class BookingActivity extends AppCompatActivity {
             recalculateMaxDurationForSelectedStart();
             setDurationValue(Math.min(120, currentMaxDuration));
         } else if ("Half Day".equals(session)) {
-            setDurationSectionVisible(true, true);
-            recalculateMaxDurationForSelectedStart();
-            setDurationValue(Math.min(HALF_DAY_DURATION, currentMaxDuration));
+            setDurationSectionVisible(true, false);
+            currentMaxDuration = HALF_DAY_DURATION;
+            setDurationValue(HALF_DAY_DURATION);
         } else if ("Full Day".equals(session)) {
             setDurationSectionVisible(true, false);
             currentMaxDuration = FULL_DAY_DURATION;
@@ -451,7 +453,9 @@ public class BookingActivity extends AppCompatActivity {
             sbDuration.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override
                 public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                    if ("Full Day".equals(selectedSession)) {
+                    if ("Half Day".equals(selectedSession)) {
+                        selectedDuration = HALF_DAY_DURATION;
+                    } else if ("Full Day".equals(selectedSession)) {
                         selectedDuration = FULL_DAY_DURATION;
                     } else {
                         int candidate = MIN_DURATION + (progress * STEP_DURATION);
@@ -473,7 +477,7 @@ public class BookingActivity extends AppCompatActivity {
 
         if (btnMinusDuration != null) {
             btnMinusDuration.setOnClickListener(v -> {
-                if (!"Full Day".equals(selectedSession)) {
+                if (!"Half Day".equals(selectedSession) && !"Full Day".equals(selectedSession)) {
                     setDurationValue(selectedDuration - STEP_DURATION);
                 }
             });
@@ -481,7 +485,7 @@ public class BookingActivity extends AppCompatActivity {
 
         if (btnPlusDuration != null) {
             btnPlusDuration.setOnClickListener(v -> {
-                if (!"Full Day".equals(selectedSession)) {
+                if (!"Half Day".equals(selectedSession) && !"Full Day".equals(selectedSession)) {
                     setDurationValue(selectedDuration + STEP_DURATION);
                 }
             });
@@ -489,7 +493,30 @@ public class BookingActivity extends AppCompatActivity {
     }
 
     private void setDurationValue(int duration) {
-        int upperBound = "Full Day".equals(selectedSession) ? FULL_DAY_DURATION : currentMaxDuration;
+        if ("Half Day".equals(selectedSession)) {
+            selectedDuration = HALF_DAY_DURATION;
+            if (sbDuration != null) {
+                int maxSteps = (HALF_DAY_DURATION - MIN_DURATION) / STEP_DURATION;
+                sbDuration.setMax(maxSteps);
+                sbDuration.setProgress(maxSteps);
+            }
+            updateDurationLabel();
+            updateEndTimePreview();
+            return;
+        }
+        if ("Full Day".equals(selectedSession)) {
+            selectedDuration = FULL_DAY_DURATION;
+            if (sbDuration != null) {
+                int maxSteps = (FULL_DAY_DURATION - MIN_DURATION) / STEP_DURATION;
+                sbDuration.setMax(maxSteps);
+                sbDuration.setProgress(maxSteps);
+            }
+            updateDurationLabel();
+            updateEndTimePreview();
+            return;
+        }
+
+        int upperBound = currentMaxDuration;
         int clamped = Math.max(MIN_DURATION, Math.min(upperBound, duration));
         int snapped = Math.round((float) (clamped - MIN_DURATION) / STEP_DURATION) * STEP_DURATION + MIN_DURATION;
         selectedDuration = Math.max(MIN_DURATION, Math.min(upperBound, snapped));
@@ -519,8 +546,7 @@ public class BookingActivity extends AppCompatActivity {
 
     private String calculateEndTime(String startTime, int durationMinutes) {
         int startMins = parseTimeToMinutes(startTime);
-        int capMinutes = "Half Day".equals(selectedSession) ? (14 * 60) : MAX_DAY_MINUTES;
-        int endMins = Math.min(capMinutes, startMins + durationMinutes);
+        int endMins = Math.min(MAX_DAY_MINUTES, startMins + durationMinutes);
         return formatMinutesToTime(endMins);
     }
 
@@ -617,9 +643,11 @@ public class BookingActivity extends AppCompatActivity {
         }
 
         String startTime = getSelectedStartTime();
-        int durationToSave = "Full Day".equals(selectedSession)
-                ? FULL_DAY_DURATION
-                : Math.min(selectedDuration, currentMaxDuration);
+        int durationToSave = "Half Day".equals(selectedSession)
+                ? HALF_DAY_DURATION
+                : ("Full Day".equals(selectedSession)
+                   ? FULL_DAY_DURATION
+                   : Math.min(selectedDuration, currentMaxDuration));
         String endTime = calculateEndTime(startTime, durationToSave);
 
         BookingItem item = new BookingItem();
