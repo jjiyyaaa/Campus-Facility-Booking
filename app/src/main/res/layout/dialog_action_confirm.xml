@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         app:cardBackgroundColor="#FFFFFF"
-        app:cardCornerRadius="26dp"
+        app:cardCornerRadius="24dp"
         app:cardElevation="16dp"
         app:strokeWidth="0dp">
 
@@ -21,44 +21,48 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <!-- Soft Amber Warning Icon Badge -->
+            <!-- Dynamic Icon Badge -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardActionIconBadge"
                 android:layout_width="58dp"
                 android:layout_height="58dp"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#FFF1D8"
+                app:cardBackgroundColor="#EAF1FF"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
 
                 <ImageView
+                    android:id="@+id/ivActionIcon"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="Warning"
+                    android:contentDescription="Action icon"
                     android:padding="16dp"
                     android:src="@drawable/ic_warning_outline"
-                    app:tint="#C28A27" />
+                    app:tint="#3978F6" />
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Title & Message -->
             <TextView
+                android:id="@+id/tvActionTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:text="Time Slot Conflict"
+                android:text="Confirm Action"
                 android:textColor="#102B5C"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvActionMessage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:text="This time slot is already booked by another user. Please choose a different time."
+                android:text="Are you sure you want to continue?"
                 android:textColor="#6E7E98"
                 android:textSize="14sp" />
 
-            <!-- Soft Blue-Gray Inner Callout Box -->
+            <!-- Soft Blue-Gray Summary Box -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -75,35 +79,55 @@
                     android:padding="14dp">
 
                     <TextView
+                        android:id="@+id/tvActionBookingTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Your selected booking is still saved."
+                        android:text="Facility"
                         android:textColor="#102B5C"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvActionBookingMeta"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Your form inputs are saved."
+                        android:text="Borrower · Date · Time"
                         android:textColor="#6E7E98"
                         android:textSize="11sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Full-width Royal Blue Button -->
+            <!-- Primary Confirm Button -->
             <Button
-                android:id="@+id/btnChooseAnotherTime"
+                android:id="@+id/btnActionConfirm"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
+                android:layout_marginBottom="10dp"
                 android:backgroundTint="#3978F6"
-                android:text="Choose Another Time"
+                android:text="Confirm"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 app:cornerRadius="13dp" />
+
+            <!-- Secondary Back Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnActionBack"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Back"
+                android:textAllCaps="false"
+                android:textColor="#102B5C"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="#FFFFFF"
+                app:cornerRadius="13dp"
+                app:rippleColor="#333978F6"
+                app:strokeColor="#DFE7F3"
+                app:strokeWidth="1dp" />
 
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

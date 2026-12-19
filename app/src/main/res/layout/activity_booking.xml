@@ -157,73 +157,6 @@
                     android:textSize="14sp" />
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Facility -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Facility"
-                android:textColor="#102B5C"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardFacility"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="6dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="0dp"
-                app:rippleColor="#2664748B"
-                app:strokeColor="#DFE7F3"
-                app:strokeWidth="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:clickable="false"
-                    android:focusable="false"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="12dp">
-
-                    <ImageView
-                        android:layout_width="25dp"
-                        android:layout_height="25dp"
-                        android:clickable="false"
-                        android:contentDescription="Facility building"
-                        android:focusable="false"
-                        android:src="@drawable/ic_facility_building"
-                        app:tint="#3B82F6" />
-
-                    <Spinner
-                        android:id="@+id/spFacility"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:background="@android:color/transparent"
-                        android:clickable="false"
-                        android:dropDownVerticalOffset="6dp"
-                        android:focusable="false"
-                        android:paddingHorizontal="8dp"
-                        android:popupBackground="@drawable/bg_spinner_popup"
-                        android:spinnerMode="dropdown" />
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:clickable="false"
-                        android:contentDescription="Dropdown chevron"
-                        android:focusable="false"
-                        android:src="@drawable/ic_chevron_down"
-                        app:tint="#6E7E98" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
             <!-- Booking Date -->
             <TextView
                 android:layout_width="wrap_content"
@@ -417,7 +350,7 @@
                         android:paddingTop="10dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="10dp"
-                        android:text="Half Day\n07:00–14:00 · 420 min"
+                        android:text="Half Day\n7 hours · 420 min"
                         android:textColor="#1E293B"
                         android:textSize="10sp"
                         app:buttonTint="@drawable/tint_session_radio_default" />
@@ -439,7 +372,7 @@
                         android:paddingTop="10dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="10dp"
-                        android:text="Full Day\n07:00–21:00 · 840 min"
+                        android:text="Full Day\n14 hours · 840 min"
                         android:textColor="#1E293B"
                         android:textSize="10sp"
                         app:buttonTint="@drawable/tint_session_radio_default" />
@@ -684,6 +617,73 @@
                         android:textColor="#3B82F6"
                         android:textSize="13sp"
                         android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Facility (Filtered by Selected Date & Time) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Facility"
+                android:textColor="#102B5C"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardFacility"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:rippleColor="#2664748B"
+                app:strokeColor="#DFE7F3"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp">
+
+                    <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:clickable="false"
+                        android:contentDescription="Facility building"
+                        android:focusable="false"
+                        android:src="@drawable/ic_facility_building"
+                        app:tint="#3B82F6" />
+
+                    <Spinner
+                        android:id="@+id/spFacility"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:clickable="false"
+                        android:dropDownVerticalOffset="6dp"
+                        android:focusable="false"
+                        android:paddingHorizontal="8dp"
+                        android:popupBackground="@drawable/bg_spinner_popup"
+                        android:spinnerMode="dropdown" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:clickable="false"
+                        android:contentDescription="Dropdown chevron"
+                        android:focusable="false"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="#6E7E98" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

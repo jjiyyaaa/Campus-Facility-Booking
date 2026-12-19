@@ -150,12 +150,12 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Username -->
+        <!-- Student ID -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Username"
+            android:text="Student ID"
             android:textColor="#172D50"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -180,19 +180,69 @@
                 <ImageView
                     android:layout_width="25dp"
                     android:layout_height="25dp"
-                    android:contentDescription="Username icon"
+                    android:contentDescription="Student ID icon"
                     android:src="@drawable/ic_person_outline"
                     app:tint="#64748B" />
 
                 <EditText
-                    android:id="@+id/etRegUsername"
+                    android:id="@+id/etStudentId"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:background="@null"
-                    android:hint="3–20 chars (a-z, 0-9, ., _)"
-                    android:inputType="textNoSuggestions"
+                    android:hint="12-digit Student ID (numbers only)"
+                    android:inputType="number"
+                    android:maxLength="12"
+                    android:textColor="#102B5C"
+                    android:textColorHint="#6E7E98"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Student Email -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Student Email"
+            android:textColor="#172D50"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#CBD5E1"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:contentDescription="Email icon"
+                    android:src="@drawable/ic_person_outline"
+                    app:tint="#64748B" />
+
+                <EditText
+                    android:id="@+id/etRegEmail"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="name@student.president.ac.id"
+                    android:inputType="textEmailAddress"
                     android:textColor="#102B5C"
                     android:textColorHint="#6E7E98"
                     android:textSize="14sp" />

@@ -1,9 +1,13 @@
 package com.example.campusfacilitybooking;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -20,6 +24,8 @@ public class BookingResult extends AppCompatActivity {
     public static final String EXTRA_END_TIME = "extra_end_time";
     public static final String EXTRA_DURATION = "extra_duration";
     public static final String EXTRA_STATUS = "extra_status";
+
+    private AnimatorSet haloAnimator;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,6 +70,8 @@ public class BookingResult extends AppCompatActivity {
         if (tvDuration != null && duration > 0) tvDuration.setText(duration + " minutes");
         if (tvStatus != null && !TextUtils.isEmpty(status)) tvStatus.setText(status);
 
+        startHaloAnimation();
+
         if (btnViewHistory != null) {
             btnViewHistory.setOnClickListener(v -> {
                 startActivity(new Intent(BookingResult.this, HistoryActivity.class));
@@ -74,5 +82,42 @@ public class BookingResult extends AppCompatActivity {
         View.OnClickListener backToBooking = v -> finish();
         if (btnBackToBooking != null) btnBackToBooking.setOnClickListener(backToBooking);
         if (btnBackTop != null) btnBackTop.setOnClickListener(backToBooking);
+    }
+
+    private void startHaloAnimation() {
+        View halo = findViewById(R.id.viewLightBlueHalo);
+        if (halo == null) return;
+
+        halo.setScaleX(0.55f);
+        halo.setScaleY(0.55f);
+        halo.setAlpha(0.3f);
+
+        ObjectAnimator scaleX = ObjectAnimator.ofFloat(halo, View.SCALE_X, 0.55f, 1.02f);
+        scaleX.setDuration(1100);
+        scaleX.setRepeatCount(ValueAnimator.INFINITE);
+        scaleX.setRepeatMode(ValueAnimator.REVERSE);
+
+        ObjectAnimator scaleY = ObjectAnimator.ofFloat(halo, View.SCALE_Y, 0.55f, 1.02f);
+        scaleY.setDuration(1100);
+        scaleY.setRepeatCount(ValueAnimator.INFINITE);
+        scaleY.setRepeatMode(ValueAnimator.REVERSE);
+
+        ObjectAnimator alpha = ObjectAnimator.ofFloat(halo, View.ALPHA, 0.3f, 1.0f);
+        alpha.setDuration(1100);
+        alpha.setRepeatCount(ValueAnimator.INFINITE);
+        alpha.setRepeatMode(ValueAnimator.REVERSE);
+
+        haloAnimator = new AnimatorSet();
+        haloAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
+        haloAnimator.playTogether(scaleX, scaleY, alpha);
+        haloAnimator.start();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (haloAnimator != null) {
+            haloAnimator.cancel();
+        }
     }
 }

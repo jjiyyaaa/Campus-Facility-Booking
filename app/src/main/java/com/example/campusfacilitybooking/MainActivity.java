@@ -15,6 +15,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Locale;
+
 public class MainActivity extends AppCompatActivity {
 
     public static final String PREFS_NAME = "CampusBookingPrefs";
@@ -24,10 +26,11 @@ public class MainActivity extends AppCompatActivity {
     public static final String KEY_LOGIN_TIMESTAMP = "loginTimestamp";
 
     private static final long STAY_LOGGED_IN_DURATION_MS = 24L * 60L * 60L * 1000L;
-    private static final String USERNAME_PATTERN = "^[a-zA-Z0-9._]{3,20}$";
+    private static final String STUDENT_ID_PATTERN = "^\\d{12}$";
+    private static final String EMAIL_PATTERN = "^[a-zA-Z0-9._%+-]+@student\\.president\\.ac\\.id$";
     private static final String PASSWORD_PATTERN = "^(?=.*[A-Za-z])(?=.*\\d).{8,}$";
 
-    private EditText etUsername, etPassword;
+    private EditText etIdentifier, etPassword;
     private ImageView ivTogglePassword;
     private CheckBox cbStayLoggedIn;
     private TextView tvLoginNotice, btnRegister;
@@ -57,13 +60,6 @@ public class MainActivity extends AppCompatActivity {
             stayLoggedIn = false;
         }
 
-        if (cbStayLoggedIn != null) {
-            cbStayLoggedIn.setChecked(stayLoggedIn);
-            updateLoginButtonState(stayLoggedIn);
-            cbStayLoggedIn.setOnCheckedChangeListener((buttonView, isChecked) ->
-                    updateLoginButtonState(isChecked));
-        }
-
         if (isWithin24Hours && !TextUtils.isEmpty(savedUsername) && !TextUtils.isEmpty(savedFullName)) {
             goToBooking(savedFullName, savedUsername);
             finish();
@@ -74,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
 
         firestoreHelper = new FirestoreHelper();
 
-        etUsername = findViewById(R.id.etUsername);
+        etIdentifier = findViewById(R.id.etIdentifier);
         etPassword = findViewById(R.id.etPassword);
         ivTogglePassword = findViewById(R.id.ivTogglePassword);
         cbStayLoggedIn = findViewById(R.id.cbStayLoggedIn);
@@ -127,17 +123,22 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void handleLogin() {
-        String username = etUsername.getText().toString().trim();
+        String identifier = etIdentifier.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
-        if (TextUtils.isEmpty(username) || TextUtils.isEmpty(password)) {
-            showNotice("Username and password are required!");
+        if (TextUtils.isEmpty(identifier) || TextUtils.isEmpty(password)) {
+            showNotice("Student ID/email and password are required!");
             return;
         }
 
-        if (!username.matches(USERNAME_PATTERN)) {
-            etUsername.setError("Use 3-20 chars: letters, numbers, dot (.), or underscore (_).");
-            showNotice("Username must be 3-20 chars (letters, numbers, '.', '_').");
+        boolean isStudentId = identifier.matches(STUDENT_ID_PATTERN);
+        boolean isEmail = identifier.toLowerCase(Locale.ROOT).matches(EMAIL_PATTERN);
+        boolean isAdmin = "admin".equalsIgnoreCase(identifier)
+                || "admin@president.ac.id".equalsIgnoreCase(identifier);
+
+        if (!isStudentId && !isEmail && !isAdmin) {
+            etIdentifier.setError("Enter a 12-digit Student ID or @student.president.ac.id email.");
+            showNotice("Use a 12-digit Student ID or @student.president.ac.id email.");
             return;
         }
 
@@ -150,31 +151,45 @@ public class MainActivity extends AppCompatActivity {
         btnLogin.setEnabled(false);
         btnLogin.setText("Logging in...");
 
-        firestoreHelper.loginUser(username, password, new FirestoreHelper.AuthCallback() {
+        firestoreHelper.loginAdmin(identifier, password, new FirestoreHelper.AuthCallback() {
             @Override
-            public void onSuccess(String fullName) {
-                boolean stay = cbStayLoggedIn != null && cbStayLoggedIn.isChecked();
-                saveSession(fullName, username, stay);
+            public void onSuccess(String adminFullName) {
                 btnLogin.setEnabled(true);
                 btnLogin.setText("Log In  →");
-                goToBooking(fullName, username);
+                goToAdmin(adminFullName);
             }
 
             @Override
-            public void onFailure(Exception e) {
-                btnLogin.setEnabled(true);
-                btnLogin.setText("Log In  →");
-                showNotice(e.getMessage());
+            public void onFailure(Exception adminErr) {
+                if (isAdmin) {
+                    btnLogin.setEnabled(true);
+                    btnLogin.setText("Log In  →");
+                    String msg = adminErr.getMessage() != null ? adminErr.getMessage() : "Admin login failed.";
+                    showNotice(msg);
+                    return;
+                }
+
+                firestoreHelper.loginUser(identifier, password, new FirestoreHelper.AuthCallback() {
+                    @Override
+                    public void onSuccess(String fullName) {
+                        String sessionKey = isEmail ? identifier.toLowerCase(Locale.ROOT) : identifier;
+                        boolean stay = cbStayLoggedIn != null && cbStayLoggedIn.isChecked();
+                        saveSession(fullName, sessionKey, stay);
+                        btnLogin.setEnabled(true);
+                        btnLogin.setText("Log In  →");
+                        goToBooking(fullName, sessionKey);
+                    }
+
+                    @Override
+                    public void onFailure(Exception userErr) {
+                        btnLogin.setEnabled(true);
+                        btnLogin.setText("Log In  →");
+                        String msg = userErr.getMessage() != null ? userErr.getMessage() : "Login failed.";
+                        showNotice(msg);
+                    }
+                });
             }
         });
-    }
-
-    private void updateLoginButtonState(boolean isStayChecked) {
-        if (btnLogin == null) return;
-        btnLogin.setEnabled(isStayChecked);
-        btnLogin.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
-                android.graphics.Color.parseColor(isStayChecked ? "#4B7BEC" : "#CBD5E1")
-        ));
     }
 
     private void saveSession(String fullName, String username, boolean stayLoggedIn) {
@@ -191,6 +206,12 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = new Intent(MainActivity.this, BookingActivity.class);
         intent.putExtra(KEY_FULL_NAME, fullName);
         intent.putExtra(KEY_USERNAME, username);
+        startActivity(intent);
+    }
+
+    private void goToAdmin(String adminFullName) {
+        Intent intent = new Intent(MainActivity.this, AdminBookingActivity.class);
+        intent.putExtra(AdminBookingActivity.EXTRA_ADMIN_NAME, adminFullName);
         startActivity(intent);
     }
 }
