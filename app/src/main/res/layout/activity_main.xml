@@ -114,12 +114,12 @@
                 android:textColor="#6E7E98"
                 android:textSize="13sp" />
 
-            <!-- Username Field -->
+            <!-- Student ID / Email Field -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Username"
+                android:text="Student ID / Email"
                 android:textColor="#172D50"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -145,20 +145,20 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_marginLeft="1dp"
-                        android:contentDescription="Username icon"
+                        android:contentDescription="Student ID or Email icon"
                         android:src="@drawable/ic_person_outline"
-                        app:tint="#64748B"/>
+                        app:tint="#64748B" />
 
                     <EditText
-                        android:id="@+id/etUsername"
+                        android:id="@+id/etIdentifier"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:paddingLeft="3.5dp"
                         android:background="@null"
-                        android:hint="Enter your username"
-                        android:inputType="textNoSuggestions"
+                        android:hint="Enter your Student ID or email"
+                        android:inputType="textEmailAddress"
                         android:textColor="#102B5C"
                         android:textColorHint="#6E7E98"
                         android:textSize="14sp" />

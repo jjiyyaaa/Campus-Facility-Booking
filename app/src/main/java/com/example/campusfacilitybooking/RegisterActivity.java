@@ -14,12 +14,15 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Locale;
+
 public class RegisterActivity extends AppCompatActivity {
 
-    private static final String USERNAME_PATTERN = "^[a-zA-Z0-9._]{3,20}$";
+    private static final String STUDENT_ID_PATTERN = "^\\d{12}$";
+    private static final String EMAIL_PATTERN = "^[a-zA-Z0-9._%+-]+@student\\.president\\.ac\\.id$";
     private static final String PASSWORD_PATTERN = "^(?=.*[A-Za-z])(?=.*\\d).{8,}$";
 
-    private EditText etFullName, etRegUsername, etRegPassword;
+    private EditText etFullName, etStudentId, etRegEmail, etRegPassword;
     private ImageView ivToggleRegPassword;
     private Button btnSubmitRegister;
     private View btnBackToLogin;
@@ -35,7 +38,8 @@ public class RegisterActivity extends AppCompatActivity {
         firestoreHelper = new FirestoreHelper();
 
         etFullName = findViewById(R.id.etFullName);
-        etRegUsername = findViewById(R.id.etRegUsername);
+        etStudentId = findViewById(R.id.etStudentId);
+        etRegEmail = findViewById(R.id.etRegEmail);
         etRegPassword = findViewById(R.id.etRegPassword);
         ivToggleRegPassword = findViewById(R.id.ivToggleRegPassword);
         btnSubmitRegister = findViewById(R.id.btnSubmitRegister);
@@ -76,17 +80,25 @@ public class RegisterActivity extends AppCompatActivity {
 
     private void submitRegister() {
         String fullName = etFullName.getText().toString().trim();
-        String username = etRegUsername.getText().toString().trim();
+        String studentId = etStudentId.getText().toString().trim();
+        String email = etRegEmail.getText().toString().trim().toLowerCase(Locale.ROOT);
         String password = etRegPassword.getText().toString().trim();
 
-        if (TextUtils.isEmpty(fullName) || TextUtils.isEmpty(username) || TextUtils.isEmpty(password)) {
-            Toast.makeText(this, "Full name, username, and password are required!", Toast.LENGTH_SHORT).show();
+        if (TextUtils.isEmpty(fullName) || TextUtils.isEmpty(studentId)
+                || TextUtils.isEmpty(email) || TextUtils.isEmpty(password)) {
+            Toast.makeText(this, "All fields are required!", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (!username.matches(USERNAME_PATTERN)) {
-            etRegUsername.setError("Only letters, numbers, dot (.), and underscore (_) allowed (3-20 chars).");
-            Toast.makeText(this, "Username can only contain letters, numbers, '.', and '_'.", Toast.LENGTH_LONG).show();
+        if (!studentId.matches(STUDENT_ID_PATTERN)) {
+            etStudentId.setError("Student ID must be exactly 12 digits (numbers only).");
+            Toast.makeText(this, "Student ID must be exactly 12 digits.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        if (!email.matches(EMAIL_PATTERN)) {
+            etRegEmail.setError("Must use a valid @student.president.ac.id email.");
+            Toast.makeText(this, "Please use your @student.president.ac.id email.", Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -99,13 +111,13 @@ public class RegisterActivity extends AppCompatActivity {
         btnSubmitRegister.setEnabled(false);
         btnSubmitRegister.setText("Registering...");
 
-        firestoreHelper.registerUser(fullName, username, password, new FirestoreHelper.AuthCallback() {
+        firestoreHelper.registerUser(fullName, studentId, email, password, new FirestoreHelper.AuthCallback() {
             @Override
             public void onSuccess(String registeredName) {
                 SharedPreferences prefs = getSharedPreferences(MainActivity.PREFS_NAME, MODE_PRIVATE);
                 prefs.edit()
                         .putString(MainActivity.KEY_FULL_NAME, registeredName)
-                        .putString(MainActivity.KEY_USERNAME, username)
+                        .putString(MainActivity.KEY_USERNAME, studentId)
                         .apply();
 
                 btnSubmitRegister.setEnabled(true);
@@ -116,6 +128,7 @@ public class RegisterActivity extends AppCompatActivity {
 
                 Intent intent = new Intent(RegisterActivity.this, BookingActivity.class);
                 intent.putExtra(MainActivity.KEY_FULL_NAME, registeredName);
+                intent.putExtra(MainActivity.KEY_USERNAME, studentId);
                 startActivity(intent);
                 finish();
             }

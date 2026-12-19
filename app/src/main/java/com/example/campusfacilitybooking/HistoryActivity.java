@@ -29,14 +29,17 @@ import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.ArrayList;
 
 public class HistoryActivity extends AppCompatActivity {
 
     private TextView tvHistorySummary, tvBookingCount;
     private LinearLayout layoutBookingList;
     private Button btnBackToBooking;
-    private View btnLogoutHistory, btnLogoutHistoryBottom;
+    private View btnLogoutHistoryBottom;
     private FirestoreHelper firestoreHelper;
+    private String currentUsername = "";
+    private String currentFullName = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +53,9 @@ public class HistoryActivity extends AppCompatActivity {
         layoutBookingList = findViewById(R.id.layoutBookingList);
         btnBackToBooking = findViewById(R.id.btnBackToBooking);
         btnLogoutHistoryBottom = findViewById(R.id.btnLogoutHistoryBottom);
+        SharedPreferences prefs = getSharedPreferences(MainActivity.PREFS_NAME, MODE_PRIVATE);
+        currentUsername = prefs.getString(MainActivity.KEY_USERNAME, "");
+        currentFullName = prefs.getString(MainActivity.KEY_FULL_NAME, "");
 
         loadBookingHistory();
 
@@ -58,7 +64,6 @@ public class HistoryActivity extends AppCompatActivity {
         }
 
         View.OnClickListener logoutClick = v -> showLogoutDialog();
-        if (btnLogoutHistory != null) btnLogoutHistory.setOnClickListener(logoutClick);
         if (btnLogoutHistoryBottom != null) btnLogoutHistoryBottom.setOnClickListener(logoutClick);
     }
 
@@ -70,7 +75,20 @@ public class HistoryActivity extends AppCompatActivity {
         firestoreHelper.getBookings(new FirestoreHelper.LoadCallback() {
             @Override
             public void onSuccess(List<BookingItem> bookings) {
-                if (bookings == null || bookings.isEmpty()) {
+                java.util.List<BookingItem> mine = new java.util.ArrayList<>();
+                if (bookings != null) {
+                    for (BookingItem b : bookings) {
+                        String borrower = b.getBorrowerName() != null ? b.getBorrowerName().trim() : "";
+                        boolean matchName = !currentFullName.isEmpty() && borrower.equalsIgnoreCase(currentFullName.trim());
+                        boolean matchId = !currentUsername.isEmpty() && borrower.equalsIgnoreCase(currentUsername.trim());
+                        if (matchName || matchId) {
+                            mine.add(b);
+                        }
+                    }
+                }
+
+                layoutBookingList.removeAllViews();
+                if (mine.isEmpty()) {
                     if (tvBookingCount != null) {
                         tvBookingCount.setText("0 bookings · your campus plans");
                     }
@@ -80,12 +98,11 @@ public class HistoryActivity extends AppCompatActivity {
                 }
 
                 if (tvBookingCount != null) {
-                    tvBookingCount.setText(bookings.size() + " bookings · your campus plans");
+                    tvBookingCount.setText(mine.size() + " bookings · your campus plans");
                 }
                 tvHistorySummary.setVisibility(View.GONE);
-                layoutBookingList.removeAllViews();
 
-                for (BookingItem item : bookings) {
+                for (BookingItem item : mine) {
                     layoutBookingList.addView(createBookingCard(item));
                 }
             }
